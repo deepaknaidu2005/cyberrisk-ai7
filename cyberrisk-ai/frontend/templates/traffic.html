@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-4">
+  <div class="kpi-card">
+    <span class="kpi-label">Total Flows</span>
+    <div class="kpi-value" id="taTotalFlows">0</div>
+    <span class="kpi-meta">Bidirectional 5-tuple flows</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Total Packets</span>
+    <div class="kpi-value" id="taTotalPackets">0</div>
+    <span class="kpi-meta" id="taAvgPktSize">Avg packet size: 0 B</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Total Bytes</span>
+    <div class="kpi-value" id="taTotalBytes">0 B</div>
+    <span class="kpi-meta" id="taFwdBwdMeta">Fwd 0 B / Bwd 0 B</span>
+  </div>
+  <div class="kpi-card">
+    <span class="kpi-label">Avg Flow Duration</span>
+    <div class="kpi-value" id="taAvgDuration">0 ms</div>
+    <span class="kpi-meta" id="taAvgRate">0 pkt/s average</span>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Protocol Distribution</h2>
+        <div class="card-subtitle">Flow counts grouped by collected IP protocol</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box sm"><canvas id="protocolChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Traffic Volume Trend</h2>
+        <div class="card-subtitle">Bytes and packets collected over time</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box sm"><canvas id="trafficTrendChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Top Destination Ports</h2>
+        <div class="card-subtitle">Most targeted local/remote service ports</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="chart-box sm"><canvas id="dstPortsChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Top Source IPs (by Bytes)</h2>
+        <div class="card-subtitle">Highest-volume observed flow initiators</div>
+      </div>
+    </div>
+    <div class="card-body compact">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Source IP</th><th>Flows</th><th>Packets</th><th>Total Bytes</th></tr>
+          </thead>
+          <tbody id="topSourcesBody">
+            <tr><td colspan="4" class="empty-state">Loading source statistics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Recent Network Flow Records</h2>
+      <div class="card-subtitle">Only actually collected flow metadata fields are displayed</div>
+    </div>
+  </div>
+  <div class="card-body compact">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Flow ID</th>
+            <th>Source</th>
+            <th>Src IP:Port</th>
+            <th>Dst IP:Port</th>
+            <th>Proto</th>
+            <th>Duration</th>
+            <th>Packets</th>
+            <th>Bytes</th>
+            <th>Rate</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody id="recentFlowsBody">
+          <tr><td colspan="10" class="empty-state">Loading flows...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/traffic.js') }}"></script>
+{% endblock %}

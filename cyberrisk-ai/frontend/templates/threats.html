@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="banner info">
+  <div class="banner-body">
+    <strong>Interpretation Note:</strong> Supervised labels (Random Forest &amp; XGBoost) identify known traffic patterns. Isolation Forest flags statistical deviations — anomalies alone are labeled <em>Low/Medium Risk</em> suspicious activity, never confirmed cyberattacks.
+  </div>
+</div>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Threat Classification &amp; Anomaly Records</h2>
+      <div class="card-subtitle" id="threatsCountSubtitle">Showing stored detections</div>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="refreshThreatsBtn">Refresh</button>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <input class="input" id="threatSearch" placeholder="Search IP, flow ID, or category..." style="min-width:240px;" />
+      <select class="select" id="threatRiskFilter">
+        <option value="all">All Risk Levels</option>
+        <option value="Normal">Normal</option>
+        <option value="Low Risk">Low Risk</option>
+        <option value="Medium Risk">Medium Risk</option>
+        <option value="High Risk">High Risk</option>
+        <option value="Critical">Critical</option>
+      </select>
+      <select class="select" id="threatStatusLabelFilter">
+        <option value="all">All Classifications</option>
+        <option value="Normal">Normal</option>
+        <option value="Suspicious">Suspicious</option>
+        <option value="Unanalyzed">Unanalyzed (Mismatch)</option>
+      </select>
+      <select class="select" id="threatInvFilter">
+        <option value="all">All Investigation States</option>
+        <option value="Open">Open</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="False Positive">False Positive</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Source</th>
+            <th>Endpoint</th>
+            <th>Detected Category</th>
+            <th>Status</th>
+            <th>Models (RF / XGB)</th>
+            <th>Anomaly Score</th>
+            <th>Risk Level</th>
+            <th>Investigation</th>
+          </tr>
+        </thead>
+        <tbody id="threatsTableBody">
+          <tr><td colspan="9" class="empty-state">Loading detections...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Flow & ML Detail Modal -->
+<div class="modal-backdrop" id="threatModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="threatModalTitle">Detection Details</h3>
+      <button type="button" class="btn btn-secondary btn-sm" id="closeThreatModal">Close</button>
+    </div>
+    <div class="modal-body" id="threatModalBody"></div>
+    <div class="modal-footer">
+      <select class="select" id="modalInvStatus">
+        <option value="Open">Open</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="False Positive">False Positive</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+      <button type="button" class="btn btn-primary" id="saveThreatStatusBtn">Update Status</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/threats.js') }}"></script>
+{% endblock %}

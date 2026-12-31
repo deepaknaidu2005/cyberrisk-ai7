@@ -1,0 +1,10 @@
+# CyberRisk AI - Python Dependencies
+flask>=3.0.0
+pandas>=2.2.0
+numpy>=2.0.0
+scikit-learn==1.8.0  # Pinned for verified Windows Python 3.14 wheel compatibility
+xgboost>=2.1.0
+joblib>=1.4.0
+scapy>=2.6.0
+psutil>=6.0.0
+werkzeug>=3.0.0

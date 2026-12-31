@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="modelOriginBanner"></div>
+
+<div class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="offlineTab">Offline Dataset Evaluation</button>
+  <button type="button" class="tab-btn" data-tab="liveTab">Live Monitoring Results</button>
+  <button type="button" class="tab-btn" data-tab="schemaTab">Feature Mapping &amp; Validation</button>
+</div>
+
+<!-- TAB 1: Offline Evaluation -->
+<div id="offlineTab">
+  <section class="grid-3">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Random Forest</h2>
+          <div class="card-subtitle">Supervised Multi-Class Classifier</div>
+        </div>
+        <span class="badge badge-live" id="rfStateBadge">Ready</span>
+      </div>
+      <div class="card-body" id="rfMetricsCard"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">XGBoost</h2>
+          <div class="card-subtitle">Gradient Boosted Decision Trees</div>
+        </div>
+        <span class="badge badge-live" id="xgbStateBadge">Ready</span>
+      </div>
+      <div class="card-body" id="xgbMetricsCard"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Isolation Forest</h2>
+          <div class="card-subtitle">Unsupervised Anomaly Detector</div>
+        </div>
+        <span class="badge badge-live" id="isoStateBadge">Ready</span>
+      </div>
+      <div class="card-body" id="isoMetricsCard"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Supervised Model Comparison (Offline Test Split)</h2>
+          <div class="card-subtitle">Held-out test set metrics — never mixed with live capture counts</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-box sm"><canvas id="modelComparisonChart"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Top Feature Importances (Random Forest)</h2>
+          <div class="card-subtitle">Relative contribution during offline training</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="chart-box sm"><canvas id="featureImportanceChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px;">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Confusion Matrix (Supervised Classification)</h2>
+        <div class="card-subtitle">Rows = true label, Columns = predicted label on held-out test set</div>
+      </div>
+      <select class="select" id="cmModelSelect">
+        <option value="random_forest">Random Forest</option>
+        <option value="xgboost">XGBoost</option>
+      </select>
+    </div>
+    <div class="card-body">
+      <div class="matrix-wrap" id="confusionMatrixContainer"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Training Dataset &amp; Pipeline Controls</h2>
+        <div class="card-subtitle">Drop official CICIDS2017 CSV files into <span class="mono">data/cicids2017/</span> to retrain</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="retrainRealBtn">Retrain on CICIDS2017 CSVs</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="retrainDemoBtn">Rebuild Synthetic Validation Model</button>
+      </div>
+    </div>
+    <div class="card-body" id="dataQualityPanel"></div>
+  </section>
+</div>
+
+<!-- TAB 2: Live Monitoring Results (strictly separated) -->
+<div id="liveTab" style="display:none;">
+  <div class="banner info">
+    <div class="banner-body">
+      <strong>Live vs. Offline Separation:</strong> These statistics summarize actual runtime inference calls recorded in SQLite during authorized live monitoring (and separately for Demo Data). Because ground-truth labels do not exist in live traffic, accuracy is not reported here.
+    </div>
+  </div>
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Live Capture Inference Summary</h2>
+          <div class="card-subtitle">Source: <span class="badge badge-live">Live Only</span></div>
+        </div>
+      </div>
+      <div class="card-body" id="liveInferenceStats"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Demo Data Inference Summary</h2>
+          <div class="card-subtitle">Source: <span class="badge badge-demo">Demo Data</span></div>
+        </div>
+      </div>
+      <div class="card-body" id="demoInferenceStats"></div>
+    </div>
+  </section>
+</div>
+
+<!-- TAB 3: Feature Mapping & Compatibility -->
+<div id="schemaTab" style="display:none;">
+  <div id="schemaCompatBanner"></div>
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">CICIDS2017 &harr; Live Capture Feature Validation Matrix</h2>
+        <div class="card-subtitle">Models refuse to run silently on live traffic if any required feature is missing or invalid</div>
+      </div>
+    </div>
+    <div class="card-body compact">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Canonical Feature Name</th>
+              <th>Live Capture Availability</th>
+              <th>Unit</th>
+              <th>Source Layer</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="featureMatrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/models.js') }}"></script>
+{% endblock %}

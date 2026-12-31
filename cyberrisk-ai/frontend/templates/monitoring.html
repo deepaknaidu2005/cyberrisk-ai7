@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="banner info">
+  <div class="banner-body">
+    <strong>Authorized Local Monitoring Scope:</strong> This module inspects network packet metadata visible to <em>this computer's selected interface only</em>. It does not monitor other devices' private traffic on a Wi-Fi network.
+  </div>
+  <div class="banner-actions">
+    <span class="badge badge-live">Live Mode</span>
+  </div>
+</div>
+
+<div id="monitoringErrorBanner"></div>
+<div id="monitoringCompatBanner"></div>
+
+<section class="grid-main-side">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Interface Selection &amp; Capture Control</h2>
+        <div class="card-subtitle" id="driverStatusText">Detecting local network interfaces...</div>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="refreshInterfacesBtn">Refresh Interfaces</button>
+    </div>
+    <div class="card-body">
+      <div class="form-group">
+        <label class="form-label" for="interfaceSelect">Available Local Network Interface</label>
+        <select class="select" id="interfaceSelect" style="width:100%;"></select>
+      </div>
+
+      <label class="checkbox-row" style="margin-bottom:16px;">
+        <input type="checkbox" id="authorizedConfirm" />
+        <span>I confirm that I am authorized to monitor network traffic on this computer and understand this prototype captures local host metadata only.</span>
+      </label>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-teal" id="startCaptureBtn">Start Live Capture</button>
+        <button type="button" class="btn btn-danger" id="stopCaptureBtn" disabled>Stop Capture</button>
+        <span style="font-size:12px;color:var(--text-muted);" id="captureSessionLabel">No active session</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Active Session Telemetry</h2>
+        <div class="card-subtitle">Real-time counters from Scapy flow aggregator</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="metric-row"><span class="k">Capture State</span><span class="v" id="monState">Idle</span></div>
+      <div class="metric-row"><span class="k">Session Uptime</span><span class="v mono" id="monUptime">0.0 s</span></div>
+      <div class="metric-row"><span class="k">Packets Captured</span><span class="v mono" id="monPackets">0</span></div>
+      <div class="metric-row"><span class="k">Active Flows (Buffer)</span><span class="v mono" id="monActiveFlows">0</span></div>
+      <div class="metric-row"><span class="k">Flows Analyzed</span><span class="v mono" id="monFlowsAnalyzed">0</span></div>
+      <div class="metric-row"><span class="k">Alerts Generated</span><span class="v mono" id="monAlerts">0</span></div>
+      <div class="metric-row"><span class="k">Feature Mismatches</span><span class="v mono" id="monMismatches">0</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:16px;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Live Flow Stream &amp; ML Classifications</h2>
+      <div class="card-subtitle">Completed bidirectional flows converted to CICIDS2017-compatible features</div>
+    </div>
+    <span class="badge badge-neutral" id="liveStreamCount">0 flows</span>
+  </div>
+  <div class="card-body compact">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Flow ID</th>
+            <th>Source &rarr; Destination</th>
+            <th>Proto</th>
+            <th>Pkts / Bytes</th>
+            <th>Category</th>
+            <th>Anomaly Score</th>
+            <th>Risk Level</th>
+          </tr>
+        </thead>
+        <tbody id="liveFlowsBody">
+          <tr><td colspan="8" class="empty-state"><strong>No live flows in current session</strong><p>Select an authorized interface and click Start Live Capture to begin monitoring traffic visible to this host.</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Monitoring Session History</h2>
+      <div class="card-subtitle">Stored live capture and clearly labeled demo sessions</div>
+    </div>
+  </div>
+  <div class="card-body compact">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Session ID</th>
+            <th>Source</th>
+            <th>Interface</th>
+            <th>Status</th>
+            <th>Packets</th>
+            <th>Flows</th>
+            <th>Alerts</th>
+            <th>Started</th>
+          </tr>
+        </thead>
+        <tbody id="sessionsHistoryBody">
+          <tr><td colspan="8" class="empty-state">Loading session history...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/monitoring.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+</head>
+<body>
+  <div class="login-page">
+    <section class="login-brand-panel">
+      <div>
+        <div class="brand" style="border:none;padding:0;height:auto;">
+          <div class="brand-mark" style="width:38px;height:38px;">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <strong style="font-size:18px;">CyberRisk AI</strong>
+            <span>Network Risk &amp; Threat Assessment</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:28px;line-height:1.25;letter-spacing:-0.025em;margin:38px 0 12px;max-width:460px;">
+          Evidence-based threat classification and anomaly detection for local network monitoring.
+        </h2>
+        <p style="color:#94A3B8;max-width:460px;font-size:13.5px;margin:0;">
+          Combines Random Forest, XGBoost, and Isolation Forest with strict feature-schema validation to assess suspicious activity without overstating certainty.
+        </p>
+
+        <div class="login-feature-list">
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div>
+              <strong>Authorized Local Flow Monitoring</strong>
+              <span>Captures packet metadata from your selected host interface and converts traffic into bidirectional flows.</span>
+            </div>
+          </div>
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            </div>
+            <div>
+              <strong>Supervised + Unsupervised Pipeline</strong>
+              <span>CICIDS2017-compatible schema with strict mismatch guards separating offline evaluation from live inference.</span>
+            </div>
+          </div>
+          <div class="login-feature">
+            <div class="login-feature-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <strong>Honest Data Separation</strong>
+              <span>Live traffic and clearly labeled DEMO DATA remain segregated across every chart, alert, and exported report.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;color:#64748B;">
+        CyberRisk AI v{{ app_version }} &middot; Local SOC Prototype &middot; Not a replacement for enterprise NDR/SIEM
+      </div>
+    </section>
+
+    <section class="login-form-panel">
+      <div class="login-card">
+        <h1>Analyst Sign In</h1>
+        <p class="sub">Access the CyberRisk AI security operations console.</p>
+
+        <div class="login-error" id="loginError"></div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="username">Username</label>
+            <input class="input" type="text" id="username" name="username" value="{{ default_user }}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <input class="input" type="password" id="password" name="password" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;padding:9px 14px;" id="loginSubmitBtn">
+            Sign In to Console
+          </button>
+        </form>
+
+        <div class="login-hint">
+          <strong>Local Prototype Credentials:</strong><br/>
+          Username: <span class="mono">admin</span> &middot; Password: <span class="mono">CyberRisk@2025</span><br/>
+          <span style="color:#64748B;">Override anytime via <span class="mono">CYBERRISK_ADMIN_PASSWORD</span>.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const errBox = document.getElementById('loginError');
+    const btn = document.getElementById('loginSubmitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || 'Authentication failed.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Console';
+          return;
+        }
+        const nextUrl = new URLSearchParams(window.location.search).get('next') || '/';
+        window.location.href = nextUrl.startsWith('/') ? nextUrl : '/';
+      } catch (err) {
+        errBox.textContent = 'Unable to reach backend server. Ensure Flask is running.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sign In to Console';
+      }
+    });
+  </script>
+</body>
+</html>

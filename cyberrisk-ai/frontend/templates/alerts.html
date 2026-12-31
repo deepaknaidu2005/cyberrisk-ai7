@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-kpi" id="alertStatusSummary">
+  <div class="kpi-card"><span class="kpi-label">Open</span><div class="kpi-value" id="cntOpen" style="color:var(--critical);">0</div><span class="kpi-meta">Unreviewed alerts</span></div>
+  <div class="kpi-card"><span class="kpi-label">Under Review</span><div class="kpi-value" id="cntReview" style="color:var(--warning);">0</div><span class="kpi-meta">Active triage</span></div>
+  <div class="kpi-card"><span class="kpi-label">Confirmed</span><div class="kpi-value" id="cntConfirmed" style="color:#FDBA74;">0</div><span class="kpi-meta">Verified incidents</span></div>
+  <div class="kpi-card"><span class="kpi-label">False Positive</span><div class="kpi-value" id="cntFP" style="color:var(--primary);">0</div><span class="kpi-meta">Benign deviations</span></div>
+  <div class="kpi-card"><span class="kpi-label">Resolved</span><div class="kpi-value" id="cntResolved" style="color:var(--teal);">0</div><span class="kpi-meta">Closed records</span></div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Security Alert Queue</h2>
+      <div class="card-subtitle">Filter, investigate, document analyst notes, and update alert disposition</div>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="refreshAlertsBtn">Refresh</button>
+  </div>
+  <div class="card-body">
+    <div class="toolbar">
+      <input class="input" id="alertSearch" placeholder="Search alert ID, category, IP, description..." style="min-width:260px;" />
+      <select class="select" id="alertRiskFilter">
+        <option value="all">All Risk Levels</option>
+        <option value="Medium Risk">Medium Risk</option>
+        <option value="High Risk">High Risk</option>
+        <option value="Critical">Critical</option>
+        <option value="Low Risk">Low Risk</option>
+      </select>
+      <select class="select" id="alertStatusFilter">
+        <option value="all">All Investigation Statuses</option>
+        <option value="Open">Open</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="False Positive">False Positive</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Alert ID</th>
+            <th>Detection Time</th>
+            <th>Source</th>
+            <th>Threat Category</th>
+            <th>Risk Level</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="alertsTableBody">
+          <tr><td colspan="8" class="empty-state">Loading alerts...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Alert Review Modal -->
+<div class="modal-backdrop" id="alertModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="alertModalTitle">Review Security Alert</h3>
+      <button type="button" class="btn btn-secondary btn-sm" id="closeAlertModal">Close</button>
+    </div>
+    <div class="modal-body" id="alertModalBody"></div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="cancelAlertModal">Cancel</button>
+      <button type="button" class="btn btn-primary" id="saveAlertBtn">Save Review</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/alerts.js') }}"></script>
+{% endblock %}

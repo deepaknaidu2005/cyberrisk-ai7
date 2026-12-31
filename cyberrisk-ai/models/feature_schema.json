@@ -1,0 +1,269 @@
+{
+  "feature_names": [
+    "Destination Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "Average Packet Size",
+    "Down/Up Ratio"
+  ],
+  "feature_count": 26,
+  "feature_set_mode": "live_compatible",
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS Hulk",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force"
+  ],
+  "data_origin": "synthetic_demo",
+  "data_origin_label": "DEMO / Synthetic Profile (Not real CICIDS2017 CSV)",
+  "trained_at": "2026-12-30T17:35:50Z",
+  "iso_score_bounds": {
+    "p05": -0.11308446792810883,
+    "p99": 0.033947414757234645
+  },
+  "live_compatibility": {
+    "compatible": true,
+    "status": "compatible",
+    "expected_count": 26,
+    "matched_count": 26,
+    "missing_features": [],
+    "matched_features": [
+      "Destination Port",
+      "Protocol",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "Average Packet Size",
+      "Down/Up Ratio"
+    ],
+    "extra_live_features": [],
+    "summary": "All 26 model features map directly to live flow capture outputs.",
+    "feature_matrix": [
+      {
+        "name": "Destination Port",
+        "available_live": true,
+        "unit": "port",
+        "source": "TCP/UDP header",
+        "description": "Target service port number"
+      },
+      {
+        "name": "Protocol",
+        "available_live": true,
+        "unit": "IANA#",
+        "source": "IP header",
+        "description": "IP protocol number (6=TCP, 17=UDP, 1=ICMP)"
+      },
+      {
+        "name": "Flow Duration",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Packet timestamps",
+        "description": "Total bidirectional flow duration in microseconds"
+      },
+      {
+        "name": "Total Fwd Packets",
+        "available_live": true,
+        "unit": "pkts",
+        "source": "Flow tracker",
+        "description": "Packets sent from initiator to responder"
+      },
+      {
+        "name": "Total Backward Packets",
+        "available_live": true,
+        "unit": "pkts",
+        "source": "Flow tracker",
+        "description": "Packets sent from responder to initiator"
+      },
+      {
+        "name": "Total Length of Fwd Packets",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "IP payload len",
+        "description": "Total bytes in forward direction"
+      },
+      {
+        "name": "Total Length of Bwd Packets",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "IP payload len",
+        "description": "Total bytes in backward direction"
+      },
+      {
+        "name": "Fwd Packet Length Max",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Largest forward packet length"
+      },
+      {
+        "name": "Fwd Packet Length Min",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Smallest forward packet length"
+      },
+      {
+        "name": "Fwd Packet Length Mean",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Average forward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Max",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Largest backward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Min",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Smallest backward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Mean",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Average backward packet length"
+      },
+      {
+        "name": "Flow Bytes/s",
+        "available_live": true,
+        "unit": "B/s",
+        "source": "Derived",
+        "description": "Throughput in bytes per second"
+      },
+      {
+        "name": "Flow Packets/s",
+        "available_live": true,
+        "unit": "pkt/s",
+        "source": "Derived",
+        "description": "Packet rate per second"
+      },
+      {
+        "name": "Flow IAT Mean",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Mean time between consecutive packets"
+      },
+      {
+        "name": "Flow IAT Std",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Std deviation of packet inter-arrival times"
+      },
+      {
+        "name": "Flow IAT Max",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Maximum packet inter-arrival time"
+      },
+      {
+        "name": "Flow IAT Min",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Minimum packet inter-arrival time"
+      },
+      {
+        "name": "FIN Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with FIN flag set"
+      },
+      {
+        "name": "SYN Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with SYN flag set"
+      },
+      {
+        "name": "RST Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with RST flag set"
+      },
+      {
+        "name": "PSH Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with PSH flag set"
+      },
+      {
+        "name": "ACK Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with ACK flag set"
+      },
+      {
+        "name": "Average Packet Size",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Derived",
+        "description": "Mean size across all packets in flow"
+      },
+      {
+        "name": "Down/Up Ratio",
+        "available_live": true,
+        "unit": "ratio",
+        "source": "Derived",
+        "description": "Backward packets divided by forward packets"
+      }
+    ]
+  }
+}

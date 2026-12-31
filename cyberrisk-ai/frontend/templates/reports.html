@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid-main-side">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Generate Security Report</h2>
+        <div class="card-subtitle">Exports actual stored SQLite flows, alerts, and offline model evaluation metrics</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="reportForm">
+        <div class="form-group">
+          <label class="form-label" for="reportTitle">Report Title</label>
+          <input class="input" type="text" id="reportTitle" placeholder="e.g., Weekly Host Security Assessment" />
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="reportSource">Data Source Scope</label>
+            <select class="select" id="reportSource">
+              <option value="all">All Sources (Live + Demo Tagged Separately)</option>
+              <option value="live">Live Monitoring Data Only</option>
+              <option value="demo">Demo Data Only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reportFormat">Export Format</label>
+            <select class="select" id="reportFormat">
+              <option value="html">HTML Report (Formatted Summary)</option>
+              <option value="csv">CSV Export (Flow &amp; Detection Rows)</option>
+              <option value="json">JSON Export (Structured Full Data)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:6px;">
+          <button type="submit" class="btn btn-primary" id="generateReportBtn">Generate &amp; Save Report</button>
+          <button type="button" class="btn btn-secondary" id="clearDemoBtn">Clear All Demo Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Report Integrity Standards</h2>
+        <div class="card-subtitle">Included automatically in every export</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="metric-row"><span class="k">Data Backing</span><span class="v">SQLite Live Records</span></div>
+      <div class="metric-row"><span class="k">Live vs. Demo Tagging</span><span class="v" style="color:var(--teal);">Explicitly Segregated</span></div>
+      <div class="metric-row"><span class="k">Offline vs. Live ML Metrics</span><span class="v" style="color:var(--teal);">Strictly Separated</span></div>
+      <div class="metric-row"><span class="k">Risk Terminology</span><span class="v">Probabilistic Assessment</span></div>
+      <p style="font-size:12px;color:var(--text-muted);margin:14px 0 0;">
+        HTML reports can be opened in any browser and printed cleanly to PDF. CSV exports load directly into Excel, Pandas, or SIEM review tools.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Generated Report Archive</h2>
+      <div class="card-subtitle">Download previously generated reports</div>
+    </div>
+    <button type="button" class="btn btn-secondary btn-sm" id="refreshReportsBtn">Refresh</button>
+  </div>
+  <div class="card-body compact">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>Title</th>
+            <th>Format</th>
+            <th>Source Scope</th>
+            <th>Flows / Alerts</th>
+            <th>Size</th>
+            <th>Generated</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTableBody">
+          <tr><td colspan="8" class="empty-state">Loading generated reports...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

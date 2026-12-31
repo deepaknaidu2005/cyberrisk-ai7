@@ -1,0 +1,24 @@
+2026-12-30 23:05:38 | WARNING | cyberrisk.ml.train | Training in EXPLICIT SYNTHETIC DEMO MODE (NOT real CICIDS2017 data).
+2026-12-30 23:05:40 | INFO    | cyberrisk.ml.train | Training Random Forest on 6720 samples x 26 features...
+2026-12-30 23:05:41 | INFO    | cyberrisk.ml.train | Training XGBoost on 6720 samples x 26 features...
+2026-12-30 23:05:49 | INFO    | cyberrisk.ml.train | Training Isolation Forest on 3226 baseline normal samples...
+2026-12-30 23:05:50 | INFO    | cyberrisk.ml.train | Training complete (synthetic_demo) | RF Acc=0.9881 F1=0.9880 | XGB Acc=0.9935 F1=0.9934 | ISO AUC=0.9242
+2026-12-30 23:06:21 | INFO    | cyberrisk.database | SQLite schema ready at C:\Users\DEEPAK\.gemini\antigravity\scratch\cyberrisk-ai\data\cyberrisk.db
+2026-12-30 23:06:22 | INFO    | cyberrisk.auth | Initialized default admin user 'admin'
+2026-12-30 23:06:24 | INFO    | cyberrisk.ml.predictor | Loaded ML models (synthetic_demo) with 26 features and 7 classes
+2026-12-30 23:06:24 | INFO    | cyberrisk.app | CyberRisk AI application initialized successfully.
+2026-12-30 23:06:25 | WARNING | cyberrisk.api.routes | Failed login attempt for username='admin'
+2026-12-30 23:06:26 | INFO    | cyberrisk.api.routes | User 'admin' signed in
+2026-12-30 23:06:33 | INFO    | cyberrisk.monitoring.demo | Generated DEMO DATA scenario: 45 flows, 22 alerts
+2026-12-30 23:06:45 | INFO    | cyberrisk.api.routes | Cleared DEMO DATA: {'alerts_deleted': 22, 'detections_deleted': 45, 'flows_deleted': 45, 'sessions_deleted': 1}
+2026-12-30 23:16:00 | INFO    | cyberrisk.database | SQLite schema ready at C:\Users\DEEPAK\.gemini\antigravity\scratch\cyberrisk-ai\data\cyberrisk.db
+2026-12-30 23:16:03 | INFO    | cyberrisk.ml.predictor | Loaded ML models (synthetic_demo) with 26 features and 7 classes
+2026-12-30 23:16:03 | INFO    | cyberrisk.app | CyberRisk AI application initialized successfully.
+2026-12-30 23:16:03 | INFO    | cyberrisk.runner | Starting CyberRisk AI on http://127.0.0.1:5000
+2026-12-30 23:17:07 | INFO    | cyberrisk.api.routes | User 'admin' signed in
+2026-12-30 23:20:53 | INFO    | cyberrisk.monitoring.demo | Generated DEMO DATA scenario: 80 flows, 48 alerts
+2026-12-31 00:55:33 | INFO    | cyberrisk.database | SQLite schema ready at C:\Users\DEEPAK\.gemini\antigravity\scratch\cyberrisk-ai\data\cyberrisk.db
+2026-12-31 00:55:35 | INFO    | cyberrisk.ml.predictor | Loaded ML models (synthetic_demo) with 26 features and 7 classes
+2026-12-31 00:55:35 | INFO    | cyberrisk.app | CyberRisk AI application initialized successfully.
+2026-12-31 00:55:35 | INFO    | cyberrisk.runner | Starting CyberRisk AI on http://127.0.0.1:5000
+2026-12-31 00:56:27 | WARNING | cyberrisk.api.routes | Failed login attempt for username='admin'

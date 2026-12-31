@@ -1,0 +1,626 @@
+{
+  "evaluation_scope": "OFFLINE_DATASET_EVALUATION",
+  "disclaimer": "Metrics below reflect offline evaluation on a held-out test split, NOT live network performance.",
+  "trained_at": "2026-12-30T17:35:50Z",
+  "data_origin": "synthetic_demo",
+  "data_origin_label": "DEMO / Synthetic Profile (Not real CICIDS2017 CSV)",
+  "dataset_inspection": {
+    "files": [
+      {
+        "file": "SYNTHETIC_DEMO_PROFILE (NOT real CICIDS2017 CSV)",
+        "rows_loaded": 8400,
+        "columns": 27
+      }
+    ],
+    "raw_total_rows": 8400,
+    "raw_columns": 27
+  },
+  "data_quality": {
+    "initial_rows": 8400,
+    "nan_or_inf_cells_detected": 0,
+    "rows_dropped_invalid": 0,
+    "duplicates_removed": 0,
+    "dropped_rare_classes": {},
+    "final_rows": 8400,
+    "feature_count": 26,
+    "class_distribution": {
+      "BENIGN": 4032,
+      "PortScan": 1008,
+      "DoS Hulk": 840,
+      "DDoS": 840,
+      "Bot": 588,
+      "SSH-Patator": 588,
+      "Web Attack - Brute Force": 504
+    }
+  },
+  "split": {
+    "strategy": "Stratified train/test split before fitting preprocessor (zero data leakage)",
+    "test_size": 0.2,
+    "train_samples": 6720,
+    "test_samples": 1680,
+    "random_state": 42
+  },
+  "models": {
+    "random_forest": {
+      "model": "Random Forest",
+      "accuracy": 0.9881,
+      "precision_weighted": 0.9881,
+      "recall_weighted": 0.9881,
+      "f1_weighted": 0.988,
+      "f1_macro": 0.9854,
+      "per_class": [
+        {
+          "label": "BENIGN",
+          "precision": 0.9804,
+          "recall": 0.995,
+          "f1": 0.9877,
+          "support": 806
+        },
+        {
+          "label": "Bot",
+          "precision": 1.0,
+          "recall": 0.9831,
+          "f1": 0.9915,
+          "support": 118
+        },
+        {
+          "label": "DDoS",
+          "precision": 0.994,
+          "recall": 0.9821,
+          "f1": 0.988,
+          "support": 168
+        },
+        {
+          "label": "DoS Hulk",
+          "precision": 1.0,
+          "recall": 0.994,
+          "f1": 0.997,
+          "support": 168
+        },
+        {
+          "label": "PortScan",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 202
+        },
+        {
+          "label": "SSH-Patator",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 117
+        },
+        {
+          "label": "Web Attack - Brute Force",
+          "precision": 0.9681,
+          "recall": 0.901,
+          "f1": 0.9333,
+          "support": 101
+        }
+      ],
+      "confusion_matrix": [
+        [
+          802,
+          0,
+          1,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          2,
+          116,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          165,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          167,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          202,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          117,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          91
+        ]
+      ],
+      "class_names": [
+        "BENIGN",
+        "Bot",
+        "DDoS",
+        "DoS Hulk",
+        "PortScan",
+        "SSH-Patator",
+        "Web Attack - Brute Force"
+      ]
+    },
+    "xgboost": {
+      "model": "XGBoost",
+      "accuracy": 0.9935,
+      "precision_weighted": 0.9934,
+      "recall_weighted": 0.9935,
+      "f1_weighted": 0.9934,
+      "f1_macro": 0.992,
+      "per_class": [
+        {
+          "label": "BENIGN",
+          "precision": 0.9913,
+          "recall": 0.995,
+          "f1": 0.9932,
+          "support": 806
+        },
+        {
+          "label": "Bot",
+          "precision": 0.9915,
+          "recall": 0.9915,
+          "f1": 0.9915,
+          "support": 118
+        },
+        {
+          "label": "DDoS",
+          "precision": 1.0,
+          "recall": 0.994,
+          "f1": 0.997,
+          "support": 168
+        },
+        {
+          "label": "DoS Hulk",
+          "precision": 1.0,
+          "recall": 0.994,
+          "f1": 0.997,
+          "support": 168
+        },
+        {
+          "label": "PortScan",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 202
+        },
+        {
+          "label": "SSH-Patator",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 117
+        },
+        {
+          "label": "Web Attack - Brute Force",
+          "precision": 0.97,
+          "recall": 0.9604,
+          "f1": 0.9652,
+          "support": 101
+        }
+      ],
+      "confusion_matrix": [
+        [
+          802,
+          1,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          1,
+          117,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          167,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          167,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          202,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          117,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          97
+        ]
+      ],
+      "class_names": [
+        "BENIGN",
+        "Bot",
+        "DDoS",
+        "DoS Hulk",
+        "PortScan",
+        "SSH-Patator",
+        "Web Attack - Brute Force"
+      ]
+    },
+    "isolation_forest": {
+      "model": "Isolation Forest",
+      "training_strategy": "Unsupervised \u2014 fit exclusively on BENIGN training flows",
+      "accuracy": 0.7869,
+      "precision": 0.9448,
+      "recall": 0.627,
+      "f1_score": 0.7538,
+      "roc_auc": 0.9242,
+      "false_positive_rate": 0.0397,
+      "flagged_anomalies_test": 580,
+      "total_test_samples": 1680,
+      "score_stats": {
+        "min": -0.1348,
+        "max": 0.1821,
+        "p50": -0.0316,
+        "p95": 0.1352
+      },
+      "confusion_matrix": [
+        [
+          774,
+          32
+        ],
+        [
+          326,
+          548
+        ]
+      ],
+      "class_names": [
+        "Normal (BENIGN)",
+        "Suspicious (Non-BENIGN)"
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "PSH Flag Count",
+      "importance": 0.1491
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "importance": 0.0986
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "importance": 0.0816
+    },
+    {
+      "feature": "ACK Flag Count",
+      "importance": 0.081
+    },
+    {
+      "feature": "Average Packet Size",
+      "importance": 0.078
+    },
+    {
+      "feature": "Destination Port",
+      "importance": 0.0567
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "importance": 0.0557
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "importance": 0.05
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "importance": 0.0494
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "importance": 0.0395
+    },
+    {
+      "feature": "Flow Duration",
+      "importance": 0.0354
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "importance": 0.0341
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "importance": 0.0339
+    },
+    {
+      "feature": "Total Backward Packets",
+      "importance": 0.0336
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "importance": 0.0224
+    }
+  ],
+  "live_compatibility": {
+    "compatible": true,
+    "status": "compatible",
+    "expected_count": 26,
+    "matched_count": 26,
+    "missing_features": [],
+    "matched_features": [
+      "Destination Port",
+      "Protocol",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "Average Packet Size",
+      "Down/Up Ratio"
+    ],
+    "extra_live_features": [],
+    "summary": "All 26 model features map directly to live flow capture outputs.",
+    "feature_matrix": [
+      {
+        "name": "Destination Port",
+        "available_live": true,
+        "unit": "port",
+        "source": "TCP/UDP header",
+        "description": "Target service port number"
+      },
+      {
+        "name": "Protocol",
+        "available_live": true,
+        "unit": "IANA#",
+        "source": "IP header",
+        "description": "IP protocol number (6=TCP, 17=UDP, 1=ICMP)"
+      },
+      {
+        "name": "Flow Duration",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Packet timestamps",
+        "description": "Total bidirectional flow duration in microseconds"
+      },
+      {
+        "name": "Total Fwd Packets",
+        "available_live": true,
+        "unit": "pkts",
+        "source": "Flow tracker",
+        "description": "Packets sent from initiator to responder"
+      },
+      {
+        "name": "Total Backward Packets",
+        "available_live": true,
+        "unit": "pkts",
+        "source": "Flow tracker",
+        "description": "Packets sent from responder to initiator"
+      },
+      {
+        "name": "Total Length of Fwd Packets",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "IP payload len",
+        "description": "Total bytes in forward direction"
+      },
+      {
+        "name": "Total Length of Bwd Packets",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "IP payload len",
+        "description": "Total bytes in backward direction"
+      },
+      {
+        "name": "Fwd Packet Length Max",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Largest forward packet length"
+      },
+      {
+        "name": "Fwd Packet Length Min",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Smallest forward packet length"
+      },
+      {
+        "name": "Fwd Packet Length Mean",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Average forward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Max",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Largest backward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Min",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Smallest backward packet length"
+      },
+      {
+        "name": "Bwd Packet Length Mean",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Packet sizes",
+        "description": "Average backward packet length"
+      },
+      {
+        "name": "Flow Bytes/s",
+        "available_live": true,
+        "unit": "B/s",
+        "source": "Derived",
+        "description": "Throughput in bytes per second"
+      },
+      {
+        "name": "Flow Packets/s",
+        "available_live": true,
+        "unit": "pkt/s",
+        "source": "Derived",
+        "description": "Packet rate per second"
+      },
+      {
+        "name": "Flow IAT Mean",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Mean time between consecutive packets"
+      },
+      {
+        "name": "Flow IAT Std",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Std deviation of packet inter-arrival times"
+      },
+      {
+        "name": "Flow IAT Max",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Maximum packet inter-arrival time"
+      },
+      {
+        "name": "Flow IAT Min",
+        "available_live": true,
+        "unit": "\u00b5s",
+        "source": "Inter-arrival",
+        "description": "Minimum packet inter-arrival time"
+      },
+      {
+        "name": "FIN Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with FIN flag set"
+      },
+      {
+        "name": "SYN Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with SYN flag set"
+      },
+      {
+        "name": "RST Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with RST flag set"
+      },
+      {
+        "name": "PSH Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with PSH flag set"
+      },
+      {
+        "name": "ACK Flag Count",
+        "available_live": true,
+        "unit": "count",
+        "source": "TCP flags",
+        "description": "Number of packets with ACK flag set"
+      },
+      {
+        "name": "Average Packet Size",
+        "available_live": true,
+        "unit": "bytes",
+        "source": "Derived",
+        "description": "Mean size across all packets in flow"
+      },
+      {
+        "name": "Down/Up Ratio",
+        "available_live": true,
+        "unit": "ratio",
+        "source": "Derived",
+        "description": "Backward packets divided by forward packets"
+      }
+    ]
+  }
+}
